@@ -75,6 +75,15 @@
     return list;
   };
 
+  // After a scroll, continue as soon as the list has redrawn (its text changed) and settled; give up after `max` ms, as before.
+  const settle = async (box, max) => {
+    const before = box.innerText, t0 = Date.now();
+    while (Date.now() - t0 < max) {
+      await wait(50);
+      if (box.innerText !== before) { await wait(60); return; }
+    }
+  };
+
   const grab = async (onProgress) => {
     const list = listElement();
     if (!list) throw new Error('Open the Transcript tab first.');
@@ -92,7 +101,7 @@
       }
     };
     const started = Date.now(), was = box.scrollTop;
-    for (let i = 0, same = 0, h0 = -1; i < 40 && same < 2; i++) { box.scrollTop = 0; await wait(600); same = box.scrollHeight === h0 ? same + 1 : 0; h0 = box.scrollHeight; }
+    for (let i = 0, same = 0, h0 = -1; i < 40 && same < 2; i++) { box.scrollTop = 0; await wait(250); same = box.scrollHeight === h0 ? same + 1 : 0; h0 = box.scrollHeight; }
     let full = false, stalls = 0, shown = -1;
     for (let i = 0; i < 3000 && Date.now() - started < 10 * 60 * 1000; i++) {
       collect();
@@ -100,7 +109,7 @@
       if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) { full = true; break; }
       const before = box.scrollTop;
       box.scrollTop += Math.max(100, box.clientHeight * 0.6);
-      await wait(400);
+      await settle(box, 400);
       stalls = box.scrollTop === before ? stalls + 1 : 0;
       if (stalls >= 3) break;                      // nothing moves: stop instead of looping
     }
@@ -368,9 +377,10 @@
   </div>`;
   const main = root.querySelector('.main'), menu = root.querySelector('.menu'), nameInput = root.querySelector('input[type=text]'), noteEl = root.querySelector('.note'), statusEl = root.querySelector('.status'), again = root.querySelector('.link'), goBtn = root.querySelector('.go'), asBtn = root.querySelector('.as');
   for (const type of ['keydown', 'keyup', 'keypress', 'click', 'mousedown', 'pointerdown']) host.addEventListener(type, (e) => e.stopPropagation());
+  let saved = false;      // true after a successful save: the button then reads "Download again"
   const chosen = () => FORMATS.filter((f) => root.querySelector(`[data-id="${f.id}"]`).checked);
-  const countChosen = () => { const n = chosen().length; goBtn.disabled = asBtn.disabled = !n || busy; goBtn.textContent = n > 1 ? `Download ${n} files` : 'Download'; try { localStorage.setItem('transcript-export-formats', JSON.stringify(chosen().map((f) => f.id))); } catch {} };
-  for (const c of root.querySelectorAll('.fmt input')) c.addEventListener('change', countChosen);
+  const countChosen = () => { const n = chosen().length; goBtn.disabled = asBtn.disabled = !n || busy; goBtn.textContent = `${saved ? 'Download again' : 'Download'}${n > 1 ? ` (${n} files)` : ''}`; try { localStorage.setItem('transcript-export-formats', JSON.stringify(chosen().map((f) => f.id))); } catch {} };
+  for (const c of root.querySelectorAll('.fmt input')) c.addEventListener('change', () => { saved = false; countChosen(); });
 
   const isDisabled = (el) => el.disabled || el.getAttribute('aria-disabled') === 'true';
   // Find the page's own Download control wherever it is: by text, aria-label, title or data-tid. Visible and button-sized only.
@@ -416,7 +426,7 @@
     }, 900);
   });
   let nameEdited = false;
-  nameInput.addEventListener('input', () => { nameEdited = true; });
+  nameInput.addEventListener('input', () => { nameEdited = true; saved = false; countChosen(); });
 
   let busy = false, cache = null, reads = 0;
   const kb = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
@@ -455,6 +465,7 @@
       ];
       const where = ok.length ? `Saved in ${folderOf(ok.at(-1).path)}` : viaPage.length ? "Sent to Chrome's downloads" : 'Nothing saved';
       setStatus([where, ...lines, tail].join('\n'), ok.length || viaPage.length ? 'ok' : 'bad');
+      saved = ok.length > 0 || viaPage.length > 0;
       again.hidden = false;
     } catch (e) { setStatus(e.message, 'bad'); }
     busy = false; countChosen();

@@ -16,6 +16,10 @@ Manifest V3, plain JavaScript, no build step, no libraries.
 
 Do not scroll while it reads the transcript. It stops at the end of the list.
 
+## Where it works
+- **Teams in Chrome:** a normal Chrome tab at `teams.microsoft.com`, or Teams installed from Chrome as an app window (no address bar). Both load the extension.
+- **The native Teams app from Microsoft does not work.** It is not Chrome and cannot load Chrome extensions. If that is what you use, open the recap in Chrome instead: click **Watch in browser** on the recap page, or open the recap at `teams.microsoft.com`.
+
 ## Privacy
 Nothing leaves your browser. No network requests, accounts or analytics. See [PRIVACY.md](PRIVACY.md).
 Permissions: `downloads`; SharePoint `/_layouts/15/` pages (where the recap transcript is shown); `teams.microsoft.com` and `teams.cloud.microsoft` (meeting title and date only).

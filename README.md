@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/hero.png" alt="Transcript Export: download the Teams meeting transcript, even when the button is greyed out"></p>
 
-<p align="center"><a href="assets/demo.mp4"><img src="assets/video-poster.png" width="640" alt="Watch the 50-second story (click to play)"></a><br><sub>▶ The 50-second story</sub></p>
+<p align="center"><a href="https://youtu.be/PJ3nn0cHvFk"><img src="assets/video-poster.png" width="640" alt="Watch the 50-second story on YouTube"></a><br><sub>▶ <a href="https://youtu.be/PJ3nn0cHvFk">Watch the 50-second story on YouTube</a></sub></p>
 
 ## The problem
 

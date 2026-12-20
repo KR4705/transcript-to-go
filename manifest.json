@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Transcript Export",
-  "version": "1.5.2",
-  "description": "Adds a download button to the Teams recap transcript with three files: AI optimized text, a Word document for people, and VTT. Named after the meeting. Everything stays on your computer.",
+  "version": "1.6.0",
+  "description": "Enables the Download button on a Teams recap transcript for anyone who can see it. One click saves a text file and a VTT file, named after the meeting. Everything stays on your computer.",
   "permissions": [
     "downloads"
   ],

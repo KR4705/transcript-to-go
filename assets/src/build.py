@@ -73,18 +73,3 @@ page('output',1280,520,f"""
  <pre style="font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:0 24px 20px;white-space:pre-wrap;color:#2a2a33"><span style="display:block;background:#eef0ff;margin:0 -24px 8px;padding:16px 24px 10px;border-left:4px solid #4b53bc">{head}</span>{body}</pre></div>
  <div style="width:210px;padding-top:10px;font-size:16px;line-height:1.5;color:#33333c"><div style="border-left:4px solid #4b53bc;padding-left:12px;margin-bottom:22px"><b>Metadata header</b><br>Title, date, length, speakers with word counts, and whether the capture is complete.</div><div style="border-left:4px solid #c9cadb;padding-left:12px"><b>The transcript</b><br>One <code>[m:ss] Speaker: text</code> line per entry. Paste it straight into an AI assistant.</div></div>
 </div>""")
-
-# 5. YouTube thumbnail, 1280x720 at 1x (stays under YouTube's 2 MB limit)
-tag = lambda t, c: f'<div style="position:absolute;left:0;top:-48px;background:{c};color:#fff;font-size:24px;font-weight:800;letter-spacing:.08em;padding:7px 16px;border-radius:10px;box-shadow:0 6px 16px #0003;z-index:2">{t}</div>'
-pcard = lambda img, t, c, extra='': f'<div style="position:relative;{extra}"><div class="card" style="border-radius:20px">{tag(t, c)}<img src="{img}"></div></div>'
-page('thumbnail',1280,720,f"""
-<div style="position:relative;height:720px;background:linear-gradient(135deg,#ffffff 0%,#e6e9fb 100%);overflow:hidden">
- <div style="position:absolute;left:64px;top:62px;display:flex;align-items:center;gap:14px"><img src="icon.png" width="56" height="56" style="border-radius:14px"><span style="font-size:30px;font-weight:700;color:#3d44a0;letter-spacing:-.01em">Transcript Export</span></div>
- <div style="position:absolute;left:64px;top:170px;width:560px">
-  <div style="font-size:94px;font-weight:850;letter-spacing:-.04em;line-height:.98;color:#1b1b1f">Teams<br>transcript<br><span style="color:#4b53bc">greyed out?</span></div>
-  <div style="display:inline-block;margin-top:38px;background:#4b53bc;color:#fff;font-size:46px;font-weight:800;letter-spacing:-.02em;padding:14px 30px;border-radius:16px;box-shadow:0 12px 30px #4b53bc55">Fixed in 1 click</div>
- </div>
- <div style="position:absolute;left:700px;top:150px;width:520px">{pcard('panel-before.png','BEFORE','#a23a3a')}</div>
- <div style="position:absolute;left:938px;top:330px;font-size:64px;color:#4b53bc;line-height:1;z-index:3;font-weight:800">↓</div>
- <div style="position:absolute;left:700px;top:462px;width:520px">{pcard('panel-after.png','AFTER','#2b7a4b')}</div>
-</div>""", scale=1)

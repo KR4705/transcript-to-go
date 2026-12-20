@@ -18,7 +18,7 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
   if (!sender.tab) return;
   if (m?.type === 'download' && String(m.url).startsWith('data:')) {
     const name = String(m.name || 'transcript.txt').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').trim().slice(0, 150) || 'transcript.txt';
-    chrome.downloads.download({ url: m.url, filename: name, saveAs: !!m.saveAs, conflictAction: 'uniquify' })
+    chrome.downloads.download({ url: m.url, filename: name, saveAs: false, conflictAction: 'uniquify' })
       .then(finished)
       .then((item) => reply(item?.state === 'complete'
         ? { ok: true, id: item.id, path: item.filename, bytes: item.fileSize || item.totalBytes || 0 }
